@@ -52,9 +52,10 @@ Answer:
 """,
     input_variables=["context", "question"],
 )
+ 
+load_dotenv() 
 
-
-llm = ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key="AIzaSyADU1A7PNpYcg2vQY6o_dy0JDBhRcP5Q8Y")
+llm = ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key= os.getenv("GOOGLE_API_KEY"))
 
 qa = RetrievalQA.from_chain_type(llm=llm, retriever=retriever, chain_type_kwargs={"prompt": custom_prompt})
 
